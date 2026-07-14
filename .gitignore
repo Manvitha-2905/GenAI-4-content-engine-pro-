@@ -1,9 +1,16 @@
-# ── Secrets ──────────────────────────────────────────────
+# ── Secrets & API Keys ────────────────────────────────────────────────────
 .env
 *.env
+!.env.example
 secrets.toml
+.streamlit/secrets.toml
 
-# ── Python ───────────────────────────────────────────────
+# ── Generated output files ────────────────────────────────────────────────
+voiceover.mp3
+*.mp3
+*.wav
+
+# ── Python ───────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *$py.class
@@ -19,31 +26,29 @@ wheels/
 *.pyc
 .cache/
 
-# ── Virtual Environments ──────────────────────────────────
+# ── Virtual Environments ──────────────────────────────────────────────────
 .venv/
 venv/
 env/
 ENV/
 .virtualenv/
 
-# ── IDEs & Editors ────────────────────────────────────────
+# ── IDEs & Editors ────────────────────────────────────────────────────────
 .vscode/
 .idea/
 *.sublime-project
 *.sublime-workspace
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# ── Streamlit ─────────────────────────────────────────────
-.streamlit/secrets.toml
-
-# ── Logs & Output ─────────────────────────────────────────
+# ── Logs & Output ─────────────────────────────────────────────────────────
 *.log
 logs/
 output/
 generated/
 
-# ── Misc ──────────────────────────────────────────────────
+# ── Misc ──────────────────────────────────────────────────────────────────
 *.tmp
 *.bak
 .coverage

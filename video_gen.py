@@ -1,22 +1,20 @@
 """
-video_producer.py - Video Concept Generation Module for ForgeContent Studio.
+video_gen.py — Video Concept Generation Module for Content Engine Pro.
 
-Since no free video-generation models exist on OpenRouter, this module
-generates a detailed video production brief using a free text model.
-The output is a clean markdown document ready to hand off to a production
-team or feed into a video AI tool like Runway, Kling, or Pika.
+Generates a detailed video production concept / storyboard using the LLM.
+Output is a structured video brief that can be handed off to a production
+team or fed into a video AI tool like Runway, Kling, or Pika.
 """
 
 import logging
 
-from settings import TEXT_MODEL
-from content_writer import _call_openrouter
+from config import TEXT_MODEL
+from text_gen import _call_openrouter
 
 logger = logging.getLogger(__name__)
 
 
 # ── System Prompt ─────────────────────────────────────────────────────────
-
 
 _SYSTEM_PROMPT = """\
 You are a Creative Director writing a short promotional video brief.
@@ -52,18 +50,20 @@ Rules:
 """
 
 
-# ── Generator ─────────────────────────────────────────────────────────────
-
+# ── Video Concept Generator ───────────────────────────────────────────────
 
 def generate_video_concept(
-    product: str, tone: str, image_url: str, tagline: str
+    product: str,
+    tone: str,
+    image_url: str,
+    tagline: str,
 ) -> str:
-    """Generate a clean video production brief.
+    """Generate a clean video production brief using the LLM.
 
     Args:
         product: Product name.
         tone: Brand tone.
-        image_url: Hero image reference (passed to model as context).
+        image_url: Hero image reference URL or data URI (context for the model).
         tagline: Campaign tagline to weave into the brief.
 
     Returns:
@@ -94,8 +94,7 @@ def generate_video_concept(
         )
 
 
-# ── Public wrapper ────────────────────────────────────────────────────────
-
+# ── Public Wrapper ────────────────────────────────────────────────────────
 
 def generate_video(
     image_url: str,
@@ -106,7 +105,7 @@ def generate_video(
     """Public entry point for video concept generation.
 
     Args:
-        image_url: Hero image data URI or URL (used as reference context).
+        image_url: Hero image data URI or URL (reference context).
         tone: Brand tone.
         product: Product name.
         tagline: Campaign tagline.

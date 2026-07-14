@@ -1,8 +1,9 @@
 """
-settings.py - ForgeContent Studio Configuration
+config.py — Configuration module for Content Engine Pro.
 
-Centralizes all constants, model names, retry settings,
-style maps, few-shot examples, and environment variables.
+Centralizes all constants, model names, retry settings, style maps,
+few-shot examples, environment variables, critic settings, TTS settings,
+and adaptation settings.
 """
 
 import os
@@ -12,15 +13,16 @@ load_dotenv(override=True)
 
 # ── API Keys ──────────────────────────────────────────────────────────────
 OPENROUTER_API_KEY: str = os.getenv("OPENROUTER_API_KEY", "")
-OPENROUTER_IMAGE_KEY: str = os.getenv("OPENROUTER_IMAGE_KEY", "")
+OPENROUTER_IMAGE_KEY: str = os.getenv("OPENROUTER_IMAGE_KEY", OPENROUTER_API_KEY)
 
 # ── Models ────────────────────────────────────────────────────────────────
-# Free text model via OpenRouter (no credits required)
+# Primary text model via OpenRouter. Free fallbacks are handled in text_gen.py
 TEXT_MODEL: str = os.getenv("OPENROUTER_TEXT_MODEL", "google/gemma-4-26b-a4b-it:free")
-# Image generation uses Pollinations.ai (100% free, no API key needed).
-# IMAGE_MODEL is kept for .env override reference only.
+# Image generation — uses Pollinations.ai (free, no API key) OR OpenRouter image model
 IMAGE_MODEL: str = os.getenv("OPENROUTER_IMAGE_MODEL", "pollinations/flux")
 VIDEO_MODEL: str = os.getenv("OPENROUTER_VIDEO_MODEL", "google/gemma-4-26b-a4b-it:free")
+CRITIC_MODEL: str = os.getenv("OPENROUTER_CRITIC_MODEL", "google/gemma-4-26b-a4b-it:free")
+ADAPTATION_MODEL: str = os.getenv("OPENROUTER_ADAPTATION_MODEL", "google/gemma-4-26b-a4b-it:free")
 
 # ── OpenRouter Base URL ───────────────────────────────────────────────────
 OPENROUTER_BASE_URL: str = "https://openrouter.ai/api/v1"
@@ -29,9 +31,14 @@ OPENROUTER_BASE_URL: str = "https://openrouter.ai/api/v1"
 TEXT_RETRIES: int = 3
 IMAGE_RETRIES: int = 2
 VIDEO_RETRIES: int = 2
+CRITIC_RETRIES: int = 2
+ADAPTATION_RETRIES: int = 2
 RETRY_BACKOFF: list[int] = [1, 2, 4]  # seconds
 
-# ── Brand Voices ──────────────────────────────────────────────────────────
+# ── Self-Critique Settings ────────────────────────────────────────────────
+MAX_CRITIC_RETRIES: int = 2  # Max regeneration attempts after critic failure
+
+# ── Brand Tones ───────────────────────────────────────────────────────────
 SUPPORTED_TONES: list[str] = [
     "premium",
     "playful",
@@ -42,7 +49,14 @@ SUPPORTED_TONES: list[str] = [
     "friendly",
 ]
 
-# ── Style Map for Visual Prompts ──────────────────────────────────────────
+# ── Channel Adaptation Options ────────────────────────────────────────────
+CHANNEL_OPTIONS: list[str] = [
+    "B2B LinkedIn",
+    "Gen-Z TikTok",
+    "Parents Facebook",
+]
+
+# ── Style Map for Image Prompts ───────────────────────────────────────────
 STYLE_MAP: dict[str, str] = {
     "premium": "photorealistic studio product photography with luxury lighting",
     "playful": "bright colorful flat illustration",
